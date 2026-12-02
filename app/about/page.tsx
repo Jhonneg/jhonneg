@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { stack } from "@/constants/stack";
+import { PageHeader, Window } from "@/components/retro";
 import { dictionaries } from "@/lib/i18n/dictionaries";
 import { getLocale } from "@/lib/i18n/server";
 import { portfolioMetadata } from "@/lib/seo";
@@ -7,142 +9,118 @@ export function generateMetadata() {
   return portfolioMetadata("/about", "about");
 }
 
-const stack = [
-  {
-    key: "backend",
-    technologies: ["Node.js", "Express", "MongoDB", "REST APIs", "Socket.io"],
-  },
-  {
-    key: "frontend",
-    technologies: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
-  },
-  { key: "delivery", technologies: ["Jest", "Docker", "GitHub Actions"] },
-  { key: "python", technologies: ["Python", "RAG", "LangChain"] },
-] as const;
+function Command({ id, children }: { id: string; children: string }) {
+  return (
+    <h2 id={id} className="font-pixel text-2xl text-amber">
+      <span aria-hidden="true">$ </span>
+      {children}
+    </h2>
+  );
+}
 
 export default function Page() {
   const { about } = dictionaries[getLocale()];
+  const projectLinks = [
+    ["/projects/js", about.projects.planets],
+    ["/projects/js", about.projects.pong],
+    ["/projects/python", about.projects.rag],
+  ] as const;
 
   return (
-    <article className="mb-12 text-left" aria-labelledby="about-title">
-      <header className="mb-6 rounded-3xl border border-primary/20 bg-base-200 px-6 py-10 sm:p-10">
-        <h1 id="about-title" className="text-display font-bold text-warning">
-          {about.title}
-        </h1>
-        <p className="mt-4 max-w-reading leading-8 text-cream">{about.intro}</p>
-      </header>
+    <article className="shell pb-16 text-left" aria-labelledby="about-title">
+      <PageHeader id="about-title" label="whoami" title={about.title}>
+        <p>{about.intro}</p>
+      </PageHeader>
 
-      <div className="overflow-hidden rounded-3xl border border-primary/30 bg-base-200 shadow-lg">
-        <div
-          aria-hidden="true"
-          className="flex items-center gap-2 border-b border-primary/20 bg-neutral px-6 py-4"
+      <div className="grid gap-6 lg:grid-cols-12">
+        <Window
+          as="section"
+          labelledBy="whoami-command"
+          title="jhonne@portfolio:~"
+          meta="bash"
+          className="lg:col-span-7"
+          bodyClassName="p-5 sm:p-8"
         >
-          <span className="size-3 rounded-full bg-warning" />
-          <span className="size-3 rounded-full bg-primary" />
-          <span className="size-3 rounded-full bg-base-content/40" />
-          <span className="ml-3 text-xs text-cream/70">jhonne@portfolio:~</span>
-        </div>
-
-        <div className="space-y-10 px-5 py-8 sm:p-10">
-          <div className="grid gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-12">
-            <section aria-labelledby="whoami-command">
-              <h2
-                id="whoami-command"
-                className="text-xl font-semibold text-warning"
-              >
-                <span aria-hidden="true">$ </span>
-                {about.whoami.heading}
-              </h2>
-              <div className="mt-4 max-w-reading space-y-4 text-base leading-8 text-cream">
-                <p>{about.whoami.story}</p>
-                <p>{about.whoami.built}</p>
-                <p>{about.whoami.goal}</p>
-              </div>
-            </section>
-
-            <section aria-labelledby="stack-command">
-              <h2
-                id="stack-command"
-                className="text-xl font-semibold text-warning"
-              >
-                <span aria-hidden="true">$ </span>
-                {about.stack.heading}
-              </h2>
-              <dl className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
-                {stack.map(({ key, technologies }) => (
-                  <div
-                    key={key}
-                    className="min-w-0 rounded-2xl border border-primary/20 bg-base-300/50 p-5"
-                  >
-                    <dt className="font-semibold text-warning">
-                      {about.stack[key]}
-                    </dt>
-                    <dd className="mt-2 break-words text-sm leading-7 text-cream">
-                      {technologies.join(" · ")}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </section>
+          <Command id="whoami-command">{about.whoami.heading}</Command>
+          <div className="mt-4 max-w-reading space-y-4 text-base leading-8 text-cream">
+            <p>{about.whoami.story}</p>
+            <p>{about.whoami.built}</p>
+            <p>{about.whoami.goal}</p>
           </div>
+        </Window>
 
-          <section aria-labelledby="projects-command">
-            <h2
-              id="projects-command"
-              className="text-xl font-semibold text-warning"
-            >
-              <span aria-hidden="true">$ </span>
-              {about.projects.heading}
-            </h2>
-            <p className="mt-4 text-cream">{about.projects.intro}</p>
-            <ul className="mt-3 space-y-2 text-sm leading-7 text-cream sm:text-base">
-              <li>
-                <Link
-                  href="/projects/js"
-                  className="link link-warning focus-visible:outline focus-visible:outline-2 focus-visible:outline-warning"
+        <div className="grid content-start gap-6 lg:col-span-5">
+          <Window
+            as="section"
+            labelledBy="stack-command"
+            title="stack.json"
+            meta="cat"
+            bodyClassName="dots p-5 sm:p-6"
+          >
+            <Command id="stack-command">{about.stack.heading}</Command>
+            <dl className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+              {stack.map(({ key, technologies }) => (
+                <div
+                  key={key}
+                  className="min-w-0 border border-cream/15 bg-plum-950/80 p-4"
                 >
-                  {about.projects.planets}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/projects/js"
-                  className="link link-warning focus-visible:outline focus-visible:outline-2 focus-visible:outline-warning"
-                >
-                  {about.projects.pong}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/projects/python"
-                  className="link link-warning focus-visible:outline focus-visible:outline-2 focus-visible:outline-warning"
-                >
-                  {about.projects.rag}
-                </Link>
-              </li>
-            </ul>
-            <Link
-              href="/projects/js"
-              className="mt-6 inline-flex min-h-11 items-center text-warning underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-warning"
-            >
-              {about.projects.view} →
-            </Link>
-          </section>
+                  <dt className="font-pixel text-pixel text-gold">
+                    {about.stack[key]}
+                  </dt>
+                  <dd className="mt-2 break-words text-sm leading-7 text-cream">
+                    {technologies.join(" · ")}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </Window>
 
-          <section aria-labelledby="education-command">
-            <h2
-              id="education-command"
-              className="text-xl font-semibold text-warning"
-            >
-              <span aria-hidden="true">$ </span>
-              {about.education.heading}
-            </h2>
+          <Window
+            as="section"
+            labelledBy="education-command"
+            title="education.txt"
+            meta="cat"
+            bodyClassName="p-5 sm:p-6"
+          >
+            <Command id="education-command">{about.education.heading}</Command>
             <p className="mt-4 text-base leading-8 text-cream">
               {about.education.course} · {about.education.school}
             </p>
-            <p className="mt-1 text-sm text-cream/80">{about.education.date}</p>
-          </section>
+            <p className="mt-1 text-sm text-cream/80">
+              {about.education.date}
+            </p>
+          </Window>
         </div>
+
+        <Window
+          as="section"
+          labelledBy="projects-command"
+          title="~/projects"
+          meta="ls"
+          className="lg:col-span-12"
+          bodyClassName="p-5 sm:p-8"
+        >
+          <Command id="projects-command">{about.projects.heading}</Command>
+          <p className="mt-4 text-cream">{about.projects.intro}</p>
+          <ul className="mt-3 space-y-2 text-sm leading-7 text-cream sm:text-base">
+            {projectLinks.map(([href, label]) => (
+              <li key={label}>
+                <span aria-hidden="true" className="text-cream/50">
+                  ▸{" "}
+                </span>
+                <Link href={href} className="link-amber">
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <Link
+            href="/projects/js"
+            className="mega-link mt-8 text-cream"
+          >
+            {about.projects.view} →
+          </Link>
+        </Window>
       </div>
     </article>
   );

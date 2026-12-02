@@ -77,7 +77,10 @@ try {
         await email.getAttribute("href"),
         "mailto:jonee4339@hotmail.com",
       );
-      const linkedIn = page.getByRole("link", { name: /LinkedIn/ });
+      // The shared footer also links to LinkedIn; check the page's own card.
+      const linkedIn = page
+        .locator("main")
+        .getByRole("link", { name: /LinkedIn/ });
       assert.equal(
         await linkedIn.getAttribute("href"),
         "https://www.linkedin.com/in/jhonne-guerra-505494197/",

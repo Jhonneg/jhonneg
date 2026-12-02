@@ -25,12 +25,13 @@ function checkLocale(html, locale) {
 
 const portuguese = await getPage();
 checkLocale(portuguese, "pt-BR");
-assert.ok(portuguese.includes("Desenvolvedor Full-Stack Júnior"));
+assert.ok(portuguese.includes("Desenvolvedor Full-Stack · Foco em Back-end"));
 assert.ok(portuguese.includes("Baixar currículo (PT-BR)"));
 assert.ok(portuguese.includes('href="/CVWEB2026.pdf"'));
 assert.ok(portuguese.includes('download="Jhonne-Guerra-CV-PT-BR.pdf"'));
 const videos = portuguese.match(/<video\b[^>]*>/g) ?? [];
-assert.equal(videos.length, 3);
+// Three featured projects plus the RAG and ReAct cards in the Python & AI section.
+assert.equal(videos.length, 5);
 for (const video of videos) {
   assert.match(video, /poster="\/posters\/[^"]+\.webp"/i);
   assert.match(video, /preload="none"/i);
@@ -80,7 +81,7 @@ async function selectLanguage(locale) {
 const englishCookie = await selectLanguage("en");
 const english = await getPage("/", englishCookie);
 checkLocale(english, "en");
-assert.ok(english.includes("Junior Full-Stack Developer"));
+assert.ok(english.includes("Full-Stack Developer · Backend Focused"));
 assert.ok(english.includes("Download CV (Portuguese)"));
 assert.ok(english.includes('<meta name="description" content="Jhonne'));
 assert.ok(english.includes('<meta property="og:locale" content="en"'));
@@ -106,5 +107,5 @@ const pdfBytes = new Uint8Array(await pdfResponse.arrayBuffer());
 assert.ok(pdfBytes.length > 80000);
 assert.equal(new TextDecoder().decode(pdfBytes.slice(0, 5)), "%PDF-");
 console.log(
-  "PASS: PT default, EN/PT actions, cookie persistence, reload/deep links, localized metadata/navigation, PDF route, and three lazy background videos with posters.",
+  "PASS: PT default, EN/PT actions, cookie persistence, reload/deep links, localized metadata/navigation, PDF route, and five lazy background videos with posters.",
 );

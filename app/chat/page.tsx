@@ -60,14 +60,14 @@ export default function Page() {
   const MessageAvatar = ({ role }: { role: "user" | "assistant" }) => {
     if (role === "user") {
       return (
-        <div className="flex size-10 items-center justify-center rounded-full bg-primary text-primary-content">
+        <div className="flex size-10 items-center justify-center rounded-full bg-amber text-xs text-plum-950">
           You
         </div>
       );
     }
 
     return (
-      <div className="size-10 overflow-hidden rounded-full bg-secondary">
+      <div className="flex size-10 items-center justify-center overflow-hidden rounded-full bg-plum-700 text-xs">
         <Image
           width={48}
           height={48}
@@ -86,10 +86,10 @@ export default function Page() {
   };
 
   return (
-    <div className="flex h-screen flex-col bg-base-200">
+    <div className="flex h-screen flex-col bg-plum-850">
       <div className="flex-1 space-y-4 overflow-y-auto p-4">
         {messages.length === 0 && (
-          <div className="mt-8 text-center text-base-content/60">
+          <div className="mt-8 text-center text-cream/60">
             Present day, present time.
           </div>
         )}
@@ -97,20 +97,20 @@ export default function Page() {
         {messages.map((message, index) => (
           <div
             key={index}
-            className={`chat ${
-              message.role === "user" ? "chat-end" : "chat-start"
+            className={`flex items-end gap-2 ${
+              message.role === "user" ? "flex-row-reverse" : ""
             }`}
           >
-            <div className="avatar chat-image">
-              <div className="w-10 rounded-full">
+            <div>
+              <div className="w-10">
                 <MessageAvatar role={message.role} />
               </div>
             </div>
             <div
-              className={`chat-bubble ${
+              className={`max-w-[80%] whitespace-pre-wrap px-4 py-2 text-left ${
                 message.role === "user"
-                  ? "chat-bubble-primary"
-                  : "chat-bubble-secondary"
+                  ? "bg-amber text-plum-950"
+                  : "border border-cream/20 bg-plum-950 text-cream"
               }`}
             >
               {message.content}
@@ -119,20 +119,20 @@ export default function Page() {
         ))}
 
         {isLoading && (
-          <div className="chat chat-start">
-            <div className="avatar chat-image">
-              <div className="w-10 rounded-full">
+          <div className="flex items-end gap-2">
+            <div>
+              <div className="w-10">
                 <MessageAvatar role="assistant" />
               </div>
             </div>
-            <div className="chat-bubble chat-bubble-secondary">
-              <span className="text-gray-500">Lain is typing...</span>
+            <div className="border border-cream/20 bg-plum-950 px-4 py-2">
+              <span className="text-cream/60">Lain is typing...</span>
             </div>
           </div>
         )}
 
         {error && (
-          <div className="alert alert-error">
+          <div role="alert" className="flex items-center gap-2 border border-danger/60 bg-plum-950 p-3 text-danger">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               className="size-6 shrink-0 stroke-current"
@@ -153,23 +153,23 @@ export default function Page() {
         <div ref={messagesEndRef} />
       </div>
 
-      <div className="bg-base-100 p-4">
+      <div className="border-t border-cream/15 bg-plum-900 p-4">
         <form onSubmit={handleSubmit} className="flex gap-2">
           <input
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Type your message here..."
-            className="input input-bordered flex-1"
+            className="min-h-11 flex-1 border border-cream/25 bg-plum-950 px-3 text-cream placeholder:text-cream/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sun"
             disabled={isLoading}
           />
           <button
             type="submit"
-            className={`btn btn-primary ${isLoading ? "loading" : ""}`}
+            className="btn-solid disabled:opacity-50"
             disabled={isLoading || !input.trim()}
           >
             {isLoading ? (
-              <span className="loading loading-spinner"></span>
+              <span aria-hidden="true" className="size-4 animate-spin rounded-full border-2 border-plum-950 border-t-transparent" />
             ) : (
               <svg
                 xmlns="http://www.w3.org/2000/svg"

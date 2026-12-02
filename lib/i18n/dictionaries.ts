@@ -37,8 +37,6 @@ const en = {
   },
   contact: {
     title: "Get in touch",
-    intro:
-      "For junior backend or full-stack development opportunities, email me or connect on LinkedIn.",
     primary: "Professional contact",
     other: "Other ways to connect",
     email: "Email",
@@ -52,8 +50,14 @@ const en = {
       "Hi Jhonne, I'd like to talk about a development opportunity.",
     discord: "Discord",
     discordHelp: "Find me on Discord",
+    github: "GitHub",
+    githubAction: "View repositories",
+    cvTitle: "Résumé",
+    cvNote: "PDF · Portuguese",
+    cvAction: "Download CV",
     location: "Diadema, São Paulo, Brazil",
     newTab: "opens in a new tab",
+    dragHint: "Tip: drag the windows by their title bars",
   },
   gallery: {
     title: "Projects",
@@ -69,20 +73,20 @@ const en = {
     empty: "No projects in this category yet.",
   },
   metadata: {
-    title: "Jhonne | Junior Full-Stack Developer",
+    title: "Jhonne | Full-Stack Developer",
     description:
-      "Jhonne's portfolio: junior full-stack development with a backend focus. Explore web, real-time and Python projects and get in touch.",
-    imageAlt: "Jhonne Guerra — Junior Full-Stack Developer portfolio",
+      "Jhonne's portfolio: full-stack development with a backend focus. Explore web, real-time and Python projects and get in touch.",
+    imageAlt: "Jhonne Guerra — Full-Stack Developer portfolio",
     pages: {
       about: {
-        title: "About Jhonne | Junior Full-Stack Developer",
+        title: "About Jhonne | Full-Stack Developer",
         description:
           "Meet Jhonne, a developer in Brazil building backend and full-stack personal projects with Node.js, React and Python.",
       },
       contact: {
-        title: "Contact Jhonne | Junior Full-Stack Developer",
+        title: "Contact Jhonne | Full-Stack Developer",
         description:
-          "Contact Jhonne about junior backend or full-stack opportunities by email or LinkedIn, and download his Portuguese CV.",
+          "Contact Jhonne about backend or full-stack opportunities by email or LinkedIn, and download his Portuguese CV.",
       },
       projectsJs: {
         title: "JavaScript Projects | Jhonne Guerra",
@@ -113,14 +117,16 @@ const en = {
     error: "Could not save your language. Please try again.",
   },
   hero: {
-    eyebrow: "Junior developer · Brazil",
+    eyebrow: "Developer · Brazil",
     greeting: "Hello, I'm Jhonne",
-    role: "Junior Full-Stack Developer · Backend Focused",
+    role: "Full-Stack Developer · Backend Focused",
     description:
       "I build web applications and backend systems, from REST APIs and real-time communication to containerized services and cloud deployments. My work spans Node.js, React, Docker, and AWS, with a growing interest in distributed systems and AI.",
     projects: "View projects",
     cv: "Download CV (Portuguese)",
     contact: "Get in touch",
+    status: "Open to back-end / full-stack roles",
+    headline: "I build the part of the web you don't see.",
   },
   featured: {
     eyebrow: "Selected work",
@@ -129,6 +135,60 @@ const en = {
     demo: "Open demo",
     source: "View source — demo unavailable",
     newTab: "opens in a new tab",
+  },
+  lab: {
+    eyebrow: "Python & AI",
+    title: "Applied AI, in Python.",
+    intro:
+      "More and more of my time goes into Python and AI: RAG pipelines, agents that use tools, and orchestration with LangGraph and CrewAI.",
+    pipeline: "RAG pipeline",
+    steps: {
+      load: "Load text from PDF documents",
+      chunk: "Split it into chunks ready for embedding",
+      embed: "Create OpenAI embeddings, with a cost estimate first",
+      store: "Store vectors in ChromaDB (local) or Pinecone (cloud)",
+      ask: "Ask questions about the documents in a Streamlit app",
+    },
+    notebooks: "Study notebooks",
+    notebooksIntro: "Experiments and studies on GitHub:",
+    repos: {
+      "py-langgragh":
+        "LangGraph chatbot with Tavily web search, persistent memory and a reflection-and-critique pattern.",
+      "interview-py":
+        "CrewAI interviewer and coach agents that ask a question and give feedback on the answer.",
+      "py-mcp":
+        "OpenAI Responses API calling remote MCP tools to fetch information from external sources.",
+      "py-langchain":
+        "LangChain notebooks: prompts, streaming, tools, a ReAct agent and embeddings, with OpenAI and Gemini.",
+      "py-rubber-ducky":
+        "A simple RAG with vector stores and OpenAI file search.",
+    },
+  },
+  footer: {
+    cta: "Let's build something together.",
+    built: "Built with Next.js",
+  },
+  evidence: {
+    title: "From endpoint to deploy.",
+    api: {
+      label: "REST APIs",
+      text: "Node.js, Express and MongoDB, as in the Planets Express space-flight API, covered by Jest tests.",
+    },
+    realtime: {
+      label: "Real time",
+      text: "Socket.io and WebSockets in Multiplayer Pong, for real-time communication between players.",
+    },
+    delivery: {
+      label: "Delivery",
+      text: "Containers with Docker, pipelines with GitHub Actions and deployment on AWS EC2.",
+    },
+    ai: {
+      label: "Python & AI",
+      text: "A RAG pipeline with LangChain and a ReAct agent that reasons with tools.",
+    },
+  },
+  clock: {
+    title: "Local time",
   },
   projects: {
     "Planets Express":
@@ -191,8 +251,6 @@ const ptBR: Dictionary = {
   },
   contact: {
     title: "Entre em contato",
-    intro:
-      "Para oportunidades de desenvolvimento back-end ou full-stack júnior, envie um e-mail ou conecte-se comigo no LinkedIn.",
     primary: "Contato profissional",
     other: "Outras formas de contato",
     email: "E-mail",
@@ -206,8 +264,14 @@ const ptBR: Dictionary = {
       "Olá Jhonne, gostaria de conversar sobre uma oportunidade de desenvolvimento.",
     discord: "Discord",
     discordHelp: "Encontre-me no Discord",
+    github: "GitHub",
+    githubAction: "Ver repositórios",
+    cvTitle: "Currículo",
+    cvNote: "PDF · Português",
+    cvAction: "Baixar currículo",
     location: "Diadema, São Paulo, Brasil",
     newTab: "abre em nova aba",
+    dragHint: "Dica: arraste as janelas pela barra de título",
   },
   gallery: {
     title: "Projetos",
@@ -224,18 +288,18 @@ const ptBR: Dictionary = {
     empty: "Ainda não há projetos nesta categoria.",
   },
   metadata: {
-    title: "Jhonne | Desenvolvedor Full-Stack Júnior",
+    title: "Jhonne | Desenvolvedor Full-Stack",
     description:
-      "Portfólio de Jhonne: desenvolvimento full-stack júnior com foco em back-end. Conheça projetos web, em tempo real e com Python e entre em contato.",
-    imageAlt: "Portfólio de Jhonne Guerra — Desenvolvedor Full-Stack Júnior",
+      "Portfólio de Jhonne: desenvolvimento full-stack com foco em back-end. Conheça projetos web, em tempo real e com Python e entre em contato.",
+    imageAlt: "Portfólio de Jhonne Guerra — Desenvolvedor Full-Stack",
     pages: {
       about: {
-        title: "Sobre Jhonne | Desenvolvedor Full-Stack Júnior",
+        title: "Sobre Jhonne | Desenvolvedor Full-Stack",
         description: "Conheça Jhonne, desenvolvedor no Brasil com projetos pessoais de back-end e full-stack usando Node.js, React e Python.",
       },
       contact: {
         title: "Contato | Jhonne Guerra",
-        description: "Entre em contato com Jhonne para oportunidades de desenvolvimento back-end ou full-stack júnior e baixe seu currículo em português.",
+        description: "Entre em contato com Jhonne para oportunidades de desenvolvimento back-end ou full-stack e baixe seu currículo em português.",
       },
       projectsJs: {
         title: "Projetos JavaScript | Jhonne Guerra",
@@ -264,14 +328,16 @@ const ptBR: Dictionary = {
     error: "Não foi possível salvar o idioma. Tente novamente.",
   },
   hero: {
-    eyebrow: "Desenvolvedor júnior · Brasil",
+    eyebrow: "Desenvolvedor · Brasil",
     greeting: "Olá, sou Jhonne",
-    role: "Desenvolvedor Full-Stack Júnior · Foco em Back-end",
+    role: "Desenvolvedor Full-Stack · Foco em Back-end",
     description:
       "Desenvolvo aplicações web e sistemas de back-end, de APIs REST e comunicação em tempo real a serviços containerizados e soluções em nuvem. Meus projetos usam Node.js, React, Docker e AWS, e tenho interesse crescente em microserviços e IA.",
     projects: "Ver projetos",
     cv: "Baixar currículo (PT-BR)",
     contact: "Entrar em contato",
+    status: "Aberto a vagas de back-end / full-stack",
+    headline: "Construo a parte da web que você não vê.",
   },
   featured: {
     eyebrow: "Projetos em destaque",
@@ -280,6 +346,60 @@ const ptBR: Dictionary = {
     demo: "Abrir demonstração",
     source: "Ver código — demonstração indisponível",
     newTab: "abre em nova aba",
+  },
+  lab: {
+    eyebrow: "Python & IA",
+    title: "IA aplicada, em Python.",
+    intro:
+      "Cada vez mais do meu tempo vai para Python e IA: pipelines RAG, agentes que usam ferramentas e orquestração com LangGraph e CrewAI.",
+    pipeline: "Pipeline RAG",
+    steps: {
+      load: "Carrega texto de documentos PDF",
+      chunk: "Divide em trechos prontos para embedding",
+      embed: "Gera embeddings da OpenAI, com estimativa de custo antes",
+      store: "Armazena vetores no ChromaDB (local) ou Pinecone (nuvem)",
+      ask: "Responde perguntas sobre os documentos em um app Streamlit",
+    },
+    notebooks: "Notebooks de estudo",
+    notebooksIntro: "Experimentos e estudos no GitHub:",
+    repos: {
+      "py-langgragh":
+        "Chatbot com LangGraph, busca web com Tavily, memória persistente e padrão de reflexão e crítica.",
+      "interview-py":
+        "Agentes de entrevistador e coach com CrewAI que fazem uma pergunta e avaliam a resposta.",
+      "py-mcp":
+        "API Responses da OpenAI chamando ferramentas MCP remotas para buscar informações externas.",
+      "py-langchain":
+        "Notebooks de LangChain: prompts, streaming, ferramentas, agente ReAct e embeddings, com OpenAI e Gemini.",
+      "py-rubber-ducky":
+        "Um RAG simples com vector stores e o file search da OpenAI.",
+    },
+  },
+  footer: {
+    cta: "Vamos construir algo juntos.",
+    built: "Feito com Next.js",
+  },
+  evidence: {
+    title: "Do endpoint ao deploy.",
+    api: {
+      label: "APIs REST",
+      text: "Node.js, Express e MongoDB, como na API de voos espaciais do Planets Express, coberta por testes com Jest.",
+    },
+    realtime: {
+      label: "Tempo real",
+      text: "Socket.io e WebSockets no Multiplayer Pong, para comunicação em tempo real entre jogadores.",
+    },
+    delivery: {
+      label: "Entrega",
+      text: "Contêineres com Docker, pipelines com GitHub Actions e deploy na AWS EC2.",
+    },
+    ai: {
+      label: "Python & IA",
+      text: "Um pipeline RAG com LangChain e um agente ReAct que raciocina usando ferramentas.",
+    },
+  },
+  clock: {
+    title: "Horário local",
   },
   projects: {
     "Planets Express":

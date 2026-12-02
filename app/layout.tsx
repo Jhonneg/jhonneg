@@ -1,12 +1,22 @@
-import { Roboto_Mono } from "next/font/google";
+import { Roboto_Mono, Space_Grotesk, VT323 } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/navbar.server";
+import Footer from "@/components/footer.client";
 import { LanguageProvider } from "@/components/language-provider.client";
 import { getLocale } from "@/lib/i18n/server";
 import { dictionaries } from "@/lib/i18n/dictionaries";
 import { portfolioMetadata } from "@/lib/seo";
 
-const roboto = Roboto_Mono({ subsets: ["latin"] });
+const mono = Roboto_Mono({ subsets: ["latin"], variable: "--font-mono" });
+const display = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-display",
+});
+const pixel = VT323({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-pixel",
+});
 
 export function generateMetadata() {
   return {
@@ -22,21 +32,23 @@ export default function RootLayout({
 }>) {
   const locale = getLocale();
   return (
-    <html lang={locale} data-theme="coffee">
-      <body
-        className={`${roboto.className} mx-auto my-0 max-w-7xl p-4 pb-[var(--mobile-nav-clearance)] text-center md:p-8`}
-      >
+    <html
+      lang={locale}
+      className={`${mono.variable} ${display.variable} ${pixel.variable}`}
+    >
+      <body className="min-h-screen pb-[var(--mobile-nav-clearance)] font-mono md:pb-0">
         <LanguageProvider locale={locale}>
           <a
             href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-base-100 focus:p-4"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-amber focus:p-4 focus:text-plum-950"
           >
             {dictionaries[locale].navigation.skip}
           </a>
           <Navbar />
-          <main id="main-content" tabIndex={-1}>
+          <main id="main-content" tabIndex={-1} className="outline-none">
             {children}
           </main>
+          <Footer />
         </LanguageProvider>
       </body>
     </html>

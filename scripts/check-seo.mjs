@@ -4,9 +4,9 @@ import assert from "node:assert/strict";
 const origin = "http://127.0.0.1:3100";
 const site = "https://jhonneg.is-a.dev";
 const routes = [
-  ["/", "Jhonne | Desenvolvedor Full-Stack Júnior", "Jhonne | Junior Full-Stack Developer"],
-  ["/about", "Sobre Jhonne | Desenvolvedor Full-Stack Júnior", "About Jhonne | Junior Full-Stack Developer"],
-  ["/contact", "Contato | Jhonne Guerra", "Contact Jhonne | Junior Full-Stack Developer"],
+  ["/", "Jhonne | Desenvolvedor Full-Stack", "Jhonne | Full-Stack Developer"],
+  ["/about", "Sobre Jhonne | Desenvolvedor Full-Stack", "About Jhonne | Full-Stack Developer"],
+  ["/contact", "Contato | Jhonne Guerra", "Contact Jhonne | Full-Stack Developer"],
   ["/projects/js", "Projetos JavaScript | Jhonne Guerra", "JavaScript Projects | Jhonne Guerra"],
   ["/projects/python", "Projetos Python | Jhonne Guerra", "Python Projects | Jhonne Guerra"],
 ];

@@ -30,7 +30,7 @@ export default function LanguageToggle() {
         role="group"
         aria-label={t.language.label}
         aria-busy={pending}
-        className="flex gap-1"
+        className="flex border border-cream/15"
       >
         {(
           [
@@ -46,7 +46,7 @@ export default function LanguageToggle() {
             aria-pressed={locale === value}
             disabled={pending}
             onClick={() => switchLanguage(value)}
-            className={`btn min-h-11 px-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-warning ${locale === value ? "btn-warning" : "btn-ghost"}`}
+            className={`min-h-11 min-w-11 px-3 font-pixel text-pixel transition focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sun disabled:cursor-wait ${locale === value ? "bg-amber text-plum-950" : "bg-plum-850 text-cream hover:text-amber"}`}
           >
             {label}
           </button>
@@ -55,7 +55,7 @@ export default function LanguageToggle() {
       {error && (
         <p
           role="alert"
-          className="absolute bottom-full right-0 z-10 mb-2 w-52 rounded-xl border border-warning/40 bg-base-100 p-3 text-sm text-warning shadow-lg md:bottom-auto md:top-full md:mb-0 md:mt-2"
+          className="absolute bottom-full right-0 z-10 mb-2 w-52 border border-amber/60 bg-plum-950 p-3 text-sm text-amber shadow-lg md:bottom-auto md:top-full md:mb-0 md:mt-2"
         >
           {t.language.error}
         </p>

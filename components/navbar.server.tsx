@@ -13,9 +13,15 @@ export default function Navbar() {
   return (
     <nav
       aria-label={t.navigation.label}
-      className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-50 mx-auto max-w-7xl rounded-2xl border border-primary/30 bg-neutral/95 p-2 shadow-xl backdrop-blur md:sticky md:inset-auto md:top-3 md:mb-8 md:flex md:min-h-16 md:items-center md:gap-4 md:rounded-3xl md:px-5"
+      className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-50 border border-cream/25 bg-plum-950/95 p-1.5 shadow-[4px_4px_0_theme(colors.plum.950)] backdrop-blur md:sticky md:inset-x-auto md:top-0 md:flex md:items-stretch md:gap-1.5 md:border-0 md:border-b md:bg-plum-900/90 md:p-1.5 md:shadow-none"
     >
-      <ul className="grid grid-cols-4 gap-1 md:flex md:flex-1 md:items-center md:justify-center md:gap-2">
+      <span
+        aria-hidden="true"
+        className="hidden items-center bg-cream px-3 font-display text-lg font-semibold tracking-tight text-plum-950 md:flex"
+      >
+        Jhonne Guerra
+      </span>
+      <ul className="grid grid-cols-4 gap-1 md:flex md:flex-1 md:items-stretch md:justify-center md:gap-1.5">
         {(
           [
             ["/", t.navigation.home, t.navigation.home],
@@ -37,7 +43,7 @@ export default function Navbar() {
                   ? "page"
                   : undefined
               }
-              className="flex min-h-11 items-center justify-center rounded-xl px-1 text-center text-xs leading-tight transition hover:bg-primary/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-warning aria-[current=page]:bg-primary/20 aria-[current=page]:text-warning md:px-3 md:text-sm"
+              className="flex min-h-11 items-center justify-center border border-cream/15 bg-plum-850 px-1 text-center font-display text-sm leading-tight text-cream transition hover:border-amber hover:text-amber focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sun aria-[current=page]:border-amber aria-[current=page]:bg-amber aria-[current=page]:text-plum-950 md:px-4 md:text-base"
             >
               <span className="md:hidden">{shortLabel}</span>
               <span className="hidden md:inline">{label}</span>
@@ -45,18 +51,18 @@ export default function Navbar() {
           </li>
         ))}
       </ul>
-      <div className="mt-1 flex items-center justify-between gap-2 border-t border-primary/20 px-1 pt-1 md:mt-0 md:border-0 md:p-0">
+      <div className="mt-1 flex items-center justify-between gap-1.5 border-t border-cream/15 pt-1 md:mt-0 md:border-0 md:pt-0">
         <a
           href="https://github.com/jhonneg"
           target="_blank"
           rel="noopener noreferrer"
           aria-label={t.navigation.github}
-          className="flex size-11 items-center justify-center rounded-xl transition hover:bg-primary/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-warning"
+          className="flex size-11 items-center justify-center border border-cream/15 bg-plum-850 transition hover:border-amber focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sun"
         >
           <Image
             className="motion-safe:animate-spin-slow"
-            width={26}
-            height={26}
+            width={24}
+            height={24}
             src={ghSvg}
             alt=""
           />

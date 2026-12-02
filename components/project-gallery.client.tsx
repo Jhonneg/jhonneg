@@ -4,6 +4,7 @@ import Link from "next/link";
 import { projectsData, projectsDataPython } from "@/constants/projects";
 import { useLanguage } from "./language-provider.client";
 import ProjectCard from "./project-card.server";
+import { PageHeader } from "./retro";
 
 export default function ProjectGallery({
   category,
@@ -27,18 +28,17 @@ export default function ProjectGallery({
   ].sort((a, b) => priority.indexOf(a.name) - priority.indexOf(b.name));
 
   return (
-    <section className="mb-12 text-left" aria-labelledby="gallery-title">
-      <header className="rounded-3xl border border-primary/20 bg-base-200 px-6 py-10 sm:p-10">
-        <h1 id="gallery-title" className="text-display font-bold text-warning">
-          {t.gallery.title}
-        </h1>
-        <p className="mt-4 max-w-reading text-base leading-8 text-cream">
-          {t.gallery.intro}
-        </p>
-      </header>
+    <section className="shell pb-16 text-left" aria-labelledby="gallery-title">
+      <PageHeader
+        id="gallery-title"
+        label={`ls ~/projects/${category}`}
+        title={t.gallery.title}
+      >
+        <p>{t.gallery.intro}</p>
+      </PageHeader>
       <nav
         aria-label={t.gallery.categories}
-        className="my-6 flex flex-wrap gap-3"
+        className="mb-8 flex flex-wrap gap-1.5"
       >
         {(
           [
@@ -50,7 +50,7 @@ export default function ProjectGallery({
             key={value}
             href={`/projects/${value}`}
             aria-current={category === value ? "page" : undefined}
-            className={`btn min-h-11 rounded-full px-6 focus-visible:outline focus-visible:outline-2 focus-visible:outline-warning ${category === value ? "btn-warning" : "btn-outline"}`}
+            className={`inline-flex min-h-11 items-center border px-5 font-pixel text-pixel transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sun ${category === value ? "border-amber bg-amber text-plum-950" : "border-cream/25 bg-plum-850 text-cream hover:border-amber hover:text-amber"}`}
           >
             {label}
           </Link>

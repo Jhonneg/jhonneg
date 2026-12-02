@@ -2,11 +2,150 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  color-scheme: dark;
+  --mobile-nav-clearance: calc(9rem + env(safe-area-inset-bottom));
+}
+
+html {
+  background: theme("colors.plum.900");
+}
+
+body {
+  background: theme("colors.plum.900");
+  color: theme("colors.cream");
+  overflow-x: clip;
+}
+
+::selection {
+  background: theme("colors.amber.DEFAULT");
+  color: theme("colors.plum.950");
+}
+
+@layer components {
+  /* Centred page column; sections themselves can run full width. */
+  .shell {
+    @apply mx-auto w-full max-w-7xl px-4 md:px-8;
+  }
+
+  .focus-ring {
+    @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sun;
+  }
+
+  /* Window: retro desktop frame with a title bar. */
+  .window {
+    @apply relative border border-cream/25 bg-plum-850;
+    box-shadow: 4px 4px 0 theme("colors.plum.950");
+  }
+  .window-bar {
+    @apply flex items-center justify-between gap-3 border-b border-cream/25 bg-plum-950 px-2 py-0.5 font-pixel text-pixel text-amber;
+  }
+
+  /* Small mono label in a dark tab, e.g. "stack.json". */
+  .tag {
+    @apply inline-block bg-plum-950 px-1.5 py-0.5 font-pixel text-pixel text-amber;
+  }
+
+  /* Technology chip. */
+  .chip {
+    @apply inline-flex min-h-6 items-center border border-amber/40 bg-plum-950/70 px-2 py-0.5 text-xs text-cream;
+  }
+
+  /* Buttons. */
+  .btn-solid {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 border border-amber bg-amber px-5 font-semibold text-plum-950 transition hover:bg-sun focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sun;
+    box-shadow: 3px 3px 0 theme("colors.plum.950");
+  }
+  .btn-line {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 border border-cream/40 px-5 text-cream transition hover:border-amber hover:text-amber focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sun;
+  }
+
+  /* Text link. */
+  .link-amber {
+    @apply text-amber underline decoration-1 underline-offset-4 transition hover:text-sun focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sun;
+  }
+
+  /* Big underlined call-to-action link. */
+  .mega-link {
+    @apply inline-block border-b-4 border-current pb-1 font-display text-section font-semibold transition hover:text-amber focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sun;
+  }
+
+  /* Halftone dot grid; colour comes from --dot. */
+  .dots {
+    background-image: radial-gradient(
+      var(--dot, rgb(244 229 207 / 0.14)) 0.9px,
+      transparent 1.1px
+    );
+    background-size: 7px 7px;
+  }
+
+  /* Bracket corners drawn with gradients; colour comes from currentColor. */
+  .corners {
+    --c: currentColor;
+    --l: 12px;
+    background:
+      linear-gradient(var(--c), var(--c)) top left / var(--l) 1px,
+      linear-gradient(var(--c), var(--c)) top left / 1px var(--l),
+      linear-gradient(var(--c), var(--c)) top right / var(--l) 1px,
+      linear-gradient(var(--c), var(--c)) top right / 1px var(--l),
+      linear-gradient(var(--c), var(--c)) bottom left / var(--l) 1px,
+      linear-gradient(var(--c), var(--c)) bottom left / 1px var(--l),
+      linear-gradient(var(--c), var(--c)) bottom right / var(--l) 1px,
+      linear-gradient(var(--c), var(--c)) bottom right / 1px var(--l);
+    background-repeat: no-repeat;
+  }
+
+  /* Column with a dashed rule on its left. */
+  .rule-col {
+    @apply border-l border-dashed border-current pl-3;
+  }
+}
+
+/* Draggable windows (Contact page): grab by the title bar. */
+[data-draggable] .window-bar {
+  cursor: grab;
+  user-select: none;
+}
+[data-dragging] .window-bar {
+  cursor: grabbing;
+}
+[data-dragging] .window {
+  box-shadow: 10px 10px 0 theme("colors.plum.950");
+}
+.drag-hint {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .drag-hint {
+    display: inline-flex;
+  }
+}
+
+/* Desktop window in the style of an old OS: bevelled inner frame. */
+.os-window {
+  @apply border border-cream/40 bg-plum-850;
+  box-shadow: 4px 4px 0 theme("colors.plum.950");
+}
+.os-window > .window-bar {
+  @apply border-b border-cream/40 bg-plum-950 px-1.5 py-0 font-pixel text-pixel text-cream;
+}
+.os-window .os-inset {
+  @apply m-1 border border-cream/20 bg-plum-900 p-2.5;
+}
+/* Inverted label block, e.g. "MAIL". */
+.os-label {
+  @apply inline-block bg-cream px-1.5 font-pixel text-4xl leading-none text-plum-950;
+}
+/* Compact action chip with a ✣ glyph. */
+.os-chip {
+  @apply inline-flex min-h-11 items-center gap-1 border border-cream/25 bg-plum-800 px-2 font-pixel text-pixel text-cream transition hover:border-amber hover:bg-amber hover:text-plum-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sun lg:min-h-8;
+}
+
+/* Project cards: the overlay fades out on hover to reveal the video. */
 .project-overlay {
   transition: opacity 300ms ease;
 }
 
-/* Text panel on project cards: keeps copy readable over any video frame. */
 .project-panel {
   backdrop-filter: blur(2px);
 }
@@ -23,19 +162,9 @@
   opacity: 1;
 }
 
-:root {
-  color-scheme: dark;
-  --mobile-nav-clearance: calc(9rem + env(safe-area-inset-bottom));
-}
-
-body {
-  background: #1c131b;
-  color: #f4e5cf;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .project-card .project-media:hover .project-overlay,
-  .featured-project-card:hover > div {
+  .featured-project-card:hover .project-overlay {
     opacity: 1 !important;
   }
 
@@ -46,16 +175,5 @@ body {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-  }
-}
-
-.hero:hover {
-  .hero-overlay {
-    transition: 300ms;
-    opacity: 0;
-  }
-  .hero-content {
-    transition: 300ms;
-    opacity: 0;
   }
 }

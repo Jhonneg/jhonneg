@@ -14,21 +14,16 @@
   },
   "dependencies": {
     "@google/generative-ai": "^0.21.0",
-    "@react-three/drei": "^9.122.0",
-    "@react-three/fiber": "^8.18.0",
     "lucide-react": "^0.456.0",
     "next": "14.2.35",
     "react": "^18",
     "react-dom": "^18",
-    "react-typed": "^2.0.12",
-    "three": "^0.186.1"
+    "react-typed": "^2.0.12"
   },
   "devDependencies": {
     "@types/node": "^20",
     "@types/react": "^18",
     "@types/react-dom": "^18",
-    "@types/three": "^0.186.0",
-    "daisyui": "^4.12.10",
     "eslint": "^8",
     "eslint-config-next": "14.2.35",
     "eslint-config-prettier": "^9.1.0",
