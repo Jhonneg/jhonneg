@@ -79,8 +79,10 @@ easy to change. Changing the embedding model means rebuilding the index.
 
 ## Corpus (`content/rag/`)
 
-One Markdown file per topic, front matter with `id`, `title`, `lang` and an
-optional public `url`. Sources, all already verified elsewhere in this repo:
+One Markdown file per topic in `content/rag/en/` and `content/rag/pt-BR/`
+(same file names and `id` in both), front matter with `id`, `title`, `lang`,
+`sources` (internal provenance) and an optional public `url`. Check with
+`node scripts/check-rag-corpus.mjs`. Sources, all already verified elsewhere in this repo:
 
 | File             | Content                                      | Source of truth                          |
 | ---------------- | -------------------------------------------- | ---------------------------------------- |
