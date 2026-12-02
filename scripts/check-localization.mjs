@@ -27,7 +27,7 @@ const portuguese = await getPage();
 checkLocale(portuguese, "pt-BR");
 assert.ok(portuguese.includes("Desenvolvedor Full-Stack · Foco em Back-end"));
 assert.ok(portuguese.includes("Baixar currículo (PT-BR)"));
-assert.ok(portuguese.includes('href="/CVWEB2026.pdf"'));
+assert.ok(portuguese.includes('href="/CVWEB2027.pdf"'));
 assert.ok(portuguese.includes('download="Jhonne-Guerra-CV-PT-BR.pdf"'));
 const videos = portuguese.match(/<video\b[^>]*>/g) ?? [];
 // Three featured projects plus the RAG and ReAct cards in the Python & AI section.
@@ -97,7 +97,7 @@ for (const route of [
 }
 checkLocale(await getPage("/", "portfolio-locale=invalid"), "pt-BR");
 checkLocale(await getPage("/", await selectLanguage("pt-BR")), "pt-BR");
-const pdfResponse = await fetch(`${origin}/CVWEB2026.pdf`);
+const pdfResponse = await fetch(`${origin}/CVWEB2027.pdf`);
 assert.equal(pdfResponse.status, 200, "CV file must be served");
 assert.match(
   pdfResponse.headers.get("content-type") ?? "",

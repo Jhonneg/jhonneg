@@ -156,7 +156,7 @@ export default function Page() {
             <p className="font-mono text-sm text-cream">{copy.cvNote}</p>
             <div className="mt-3 flex flex-wrap gap-1.5">
               <a
-                href="/CVWEB2026.pdf"
+                href="/CVWEB2027.pdf"
                 download="Jhonne-Guerra-CV-PT-BR.pdf"
                 className="os-chip"
               >

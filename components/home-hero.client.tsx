@@ -124,7 +124,7 @@ export default function HomeHero() {
             {t.hero.projects}
           </Link>
           <a
-            href="/CVWEB2026.pdf"
+            href="/CVWEB2027.pdf"
             download="Jhonne-Guerra-CV-PT-BR.pdf"
             className="mega-link"
           >
