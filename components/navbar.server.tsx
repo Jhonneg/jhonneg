@@ -43,7 +43,7 @@ export default function Navbar() {
                   ? "page"
                   : undefined
               }
-              className="flex min-h-11 items-center justify-center border border-cream/15 bg-plum-850 px-1 text-center font-display text-sm leading-tight text-cream transition hover:border-amber hover:text-amber focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sun aria-[current=page]:border-amber aria-[current=page]:bg-amber aria-[current=page]:text-plum-950 md:px-4 md:text-base"
+              className="flex min-h-11 items-center justify-center border border-cream/15 bg-plum-850 px-1 text-center font-display text-sm leading-tight text-cream underline-offset-4 transition hover:border-cream hover:bg-cream hover:text-plum-950 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sun aria-[current=page]:border-amber aria-[current=page]:bg-amber aria-[current=page]:text-plum-950 aria-[current=page]:no-underline md:px-4 md:text-base"
             >
               <span className="md:hidden">{shortLabel}</span>
               <span className="hidden md:inline">{label}</span>

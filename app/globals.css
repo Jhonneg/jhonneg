@@ -62,12 +62,23 @@ body {
 
   /* Text link. */
   .link-amber {
-    @apply text-amber underline decoration-1 underline-offset-4 transition hover:text-sun focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sun;
+    @apply -mx-1 box-decoration-clone px-1 text-amber underline decoration-1 underline-offset-4 transition hover:bg-cream hover:text-plum-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sun;
+  }
+
+  /* Text link with a 44px tap target; the highlight hugs the inner <span>. */
+  .link-amber-box {
+    @apply inline-flex min-h-11 items-center text-amber focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sun;
+  }
+  .link-amber-box > span {
+    @apply -mx-1 box-decoration-clone px-1 underline decoration-1 underline-offset-4 transition;
+  }
+  .link-amber-box:hover > span {
+    @apply bg-cream text-plum-950;
   }
 
   /* Big underlined call-to-action link. */
   .mega-link {
-    @apply inline-block border-b-4 border-current pb-1 font-display text-section font-semibold transition hover:text-amber focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sun;
+    @apply -mx-1 inline-block border-b-4 border-current px-1 pb-1 font-display text-section font-semibold transition hover:bg-cream hover:text-plum-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sun;
   }
 
   /* Halftone dot grid; colour comes from --dot. */

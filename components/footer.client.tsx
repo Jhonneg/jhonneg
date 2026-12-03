@@ -41,9 +41,9 @@ export default function Footer() {
                         "aria-label": `${label} (${t.featured.newTab})`,
                       }
                     : {})}
-                  className="link-amber inline-flex min-h-11 items-center font-pixel text-pixel"
+                  className="link-amber-box font-pixel text-pixel"
                 >
-                  {label} ↗
+                  <span>{label} ↗</span>
                 </a>
               </li>
             ))}

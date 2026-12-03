@@ -71,9 +71,9 @@ export default function HomeHero() {
               </p>
               <Link
                 href="/contact"
-                className="link-amber mt-1 inline-flex min-h-11 items-center"
+                className="link-amber-box mt-1"
               >
-                {t.hero.contact}
+                <span>{t.hero.contact}</span>
               </Link>
             </div>
           </div>
