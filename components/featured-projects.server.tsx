@@ -59,9 +59,11 @@ export default function FeaturedProjects() {
           </div>
           <Link
             href="/projects/js"
-            className="inline-flex min-h-11 w-fit items-center border-b-2 border-plum-950 font-display text-lg font-semibold text-plum-950 transition hover:text-cream focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-plum-950"
+            className="group inline-flex min-h-11 w-fit items-center font-pixel text-xl text-plum-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-plum-950"
           >
-            {t.featured.all} →
+            <span className="-mx-2 px-2 py-1 underline decoration-1 underline-offset-4 transition group-hover:bg-plum-950 group-hover:text-amber group-hover:no-underline">
+              {t.featured.all} →
+            </span>
           </Link>
         </div>
 
