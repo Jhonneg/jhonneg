@@ -100,15 +100,28 @@ try {
   await page.reload();
   assert.equal(await page.locator("html").getAttribute("lang"), "en");
   assert.equal(await page.locator("h1").innerText(), "Projects");
+  // The first Python card sits beside the RAG pipeline; the other two pair up
+  // at half width below them.
+  assert.equal(
+    await page
+      .locator(".project-card")
+      .first()
+      .evaluate((el) => getComputedStyle(el).gridColumnEnd),
+    "span 7",
+  );
   assert.equal(
     await page
       .locator(".project-card")
       .last()
       .evaluate((el) => getComputedStyle(el).gridColumnEnd),
-    "span 12",
+    "span 6",
+  );
+  assert.equal(
+    await page.getByRole("heading", { name: "Applied AI, in Python." }).count(),
+    1,
   );
   console.log(
-    "PASS EN persists through filter navigation and reload; Python final card spans remaining row",
+    "PASS EN persists through filter navigation and reload; Python cards sit beside the RAG pipeline",
   );
   for (const width of [768, 375, 320]) {
     await page.setViewportSize({ width, height: 900 });

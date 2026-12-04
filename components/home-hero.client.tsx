@@ -6,7 +6,6 @@ import Link from "next/link";
 import DitherField, { type Blob } from "./dither-field.client";
 import { useLanguage } from "./language-provider.client";
 import { DataStrip } from "./retro";
-import DraggableWindow from "./draggable-window.client";
 
 const stackLines = [
   "Node.js · React · Docker · AWS",
@@ -55,31 +54,7 @@ export default function HomeHero() {
       />
 
       <div className="shell relative pb-16 pt-10 text-center md:pb-24 md:pt-14">
-        <DraggableWindow className="relative z-10 mx-auto w-full max-w-sm">
-          <div className="window text-left">
-            <div className="window-bar">
-              <span>status.txt</span>
-              <span className="text-cream/60">2026</span>
-            </div>
-            <div className="px-4 py-3 text-center font-pixel text-pixel text-cream">
-              <p>
-                <span
-                  aria-hidden="true"
-                  className="mr-2 inline-block size-2 animate-blink bg-amber align-middle"
-                />
-                {t.hero.status}
-              </p>
-              <Link
-                href="/contact"
-                className="link-amber-box mt-1"
-              >
-                <span>{t.hero.contact}</span>
-              </Link>
-            </div>
-          </div>
-        </DraggableWindow>
-
-        <p className="mx-auto mt-10 flex max-w-2xl items-baseline gap-2 bg-plum-900/85 px-3 py-1 text-sm text-cream/85 sm:text-base">
+        <p className="mx-auto flex max-w-2xl items-baseline gap-2 bg-plum-900/85 px-3 py-1 text-sm text-cream/85 sm:text-base">
           <span className="shrink-0">Jhonne Guerra</span>
           <span
             aria-hidden="true"

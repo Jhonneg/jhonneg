@@ -2,7 +2,6 @@ import HomeHero from "@/components/home-hero.client";
 import AboutIntro from "@/components/about-intro.client";
 import FeaturedProjects from "@/components/featured-projects.server";
 import Evidence from "@/components/evidence.client";
-import AiLab from "@/components/ai-lab.client";
 import { portfolioMetadata } from "@/lib/seo";
 
 export function generateMetadata() {
@@ -15,7 +14,6 @@ export default function Home() {
       <HomeHero />
       <AboutIntro />
       <FeaturedProjects />
-      <AiLab />
       <Evidence />
     </>
   );

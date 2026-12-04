@@ -124,8 +124,6 @@ const en = {
       "I build web applications and backend systems, from REST APIs and real-time communication to containerized services and cloud deployments. My work spans Node.js, React, Docker, and AWS, with a growing interest in distributed systems and AI.",
     projects: "View projects",
     cv: "Download CV (Portuguese)",
-    contact: "Get in touch",
-    status: "Open to back-end / full-stack roles",
     headline: "I build the part of the web you don't see.",
   },
   aboutIntro: {
@@ -134,7 +132,6 @@ const en = {
     text: "I'm Jhonne, a software developer focused on back-end work. I started in web development, building interfaces and working with APIs, then went deeper into servers, databases and infrastructure. I'm finishing my degree in Systems Analysis and Development and looking for a junior developer role focused on back-end and systems integration.",
     location: "Location",
     education: "Education",
-    status: "Status",
     more: "Read more about me",
   },
   featured: {
@@ -198,6 +195,10 @@ const en = {
   },
   clock: {
     title: "Local time",
+  },
+  glider: {
+    pause: "Pause",
+    play: "Play",
   },
   projects: {
     "Planets Express":
@@ -344,8 +345,6 @@ const ptBR: Dictionary = {
       "Desenvolvo aplicações web e sistemas de back-end, de APIs REST e comunicação em tempo real a serviços containerizados e soluções em nuvem. Meus projetos usam Node.js, React, Docker e AWS, e tenho interesse crescente em microserviços e IA.",
     projects: "Ver projetos",
     cv: "Baixar currículo (PT-BR)",
-    contact: "Entrar em contato",
-    status: "Aberto a vagas de back-end / full-stack",
     headline: "Construo a parte da web que você não vê.",
   },
   aboutIntro: {
@@ -354,7 +353,6 @@ const ptBR: Dictionary = {
     text: "Sou Jhonne, desenvolvedor de software com foco em back-end. Comecei pelo desenvolvimento web, criando interfaces e consumindo APIs, e fui me aprofundando em servidores, bancos de dados e infraestrutura. Estou concluindo minha graduação em Análise e Desenvolvimento de Sistemas e busco uma oportunidade como desenvolvedor júnior, com foco em back-end e integração de sistemas.",
     location: "Local",
     education: "Formação",
-    status: "Status",
     more: "Saiba mais sobre mim",
   },
   featured: {
@@ -418,6 +416,10 @@ const ptBR: Dictionary = {
   },
   clock: {
     title: "Horário local",
+  },
+  glider: {
+    pause: "Pausar",
+    play: "Play",
   },
   projects: {
     "Planets Express":

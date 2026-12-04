@@ -77,10 +77,14 @@ export default function DraggableWindow({
       node.removeEventListener("pointermove", move);
       node.removeEventListener("pointerup", stop);
       node.removeEventListener("pointercancel", stop);
+      node.removeEventListener("lostpointercapture", stop);
     };
     node.addEventListener("pointermove", move);
     node.addEventListener("pointerup", stop);
     node.addEventListener("pointercancel", stop);
+    // Capture can be lost without a pointerup (e.g. the window loses focus
+    // mid-drag); end the drag then too, or the window stays stuck.
+    node.addEventListener("lostpointercapture", stop);
   }
 
   return (
