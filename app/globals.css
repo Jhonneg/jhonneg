@@ -123,14 +123,6 @@ body {
 [data-dragging] .window {
   box-shadow: 10px 10px 0 theme("colors.plum.950");
 }
-.drag-hint {
-  display: none;
-}
-@media (hover: hover) and (pointer: fine) {
-  .drag-hint {
-    display: inline-flex;
-  }
-}
 
 /* Desktop window in the style of an old OS: bevelled inner frame. */
 .os-window {

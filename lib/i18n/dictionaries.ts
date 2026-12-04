@@ -11,7 +11,7 @@ const en = {
       built:
         "That path led me to build projects ranging from a space-launch API with Node.js, MongoDB, and Docker to a multiplayer game that uses WebSockets for real-time communication. More recently, I've been exploring microservice architectures with TypeScript, messaging with RabbitMQ, and AI applications in Python, including RAG and agents that use tools.",
       goal:
-        "I'm transitioning into a software development career and finishing my degree in Systems Analysis and Development. I'm looking for my first opportunity in the field, where I can apply this hands-on experience to real projects and keep growing alongside a team working on back-end or full-stack products.",
+        "I'm transitioning into a software development career and finishing my degree in Systems Analysis and Development. I'm looking for an opportunity as a junior developer, focused on back-end and systems integration, where I can apply this hands-on experience to real projects and keep growing alongside a team.",
     },
     stack: {
       heading: "cat stack.json",
@@ -20,13 +20,14 @@ const en = {
       delivery: "Testing & delivery",
       python: "Python & AI",
     },
-    projects: {
-      heading: "ls projects/",
-      intro: "A few projects to explore:",
-      planets: "Planets Express — Express API and space-flight data",
-      pong: "Multiplayer Pong — real-time game with Socket.io",
-      rag: "RAG App — Python retrieval-augmented generation",
-      view: "Open projects gallery",
+    experience: {
+      heading: "cat experience.txt",
+      role: "Freelance Web Developer",
+      company: "Tupi Limpeza e Pinturas",
+      kind: "Paid project",
+      year: "2026",
+      text: "I proposed and built the company's institutional website with Next.js, TypeScript and Tailwind CSS: service pages, a gallery of completed work, WhatsApp integration and technical SEO (Metadata API, XML sitemap, Open Graph and Schema.org).",
+      site: "Visit tupilimpeza.com.br",
     },
     education: {
       heading: "cat education.txt",
@@ -57,7 +58,6 @@ const en = {
     cvAction: "Download CV",
     location: "Diadema, São Paulo, Brazil",
     newTab: "opens in a new tab",
-    dragHint: "Tip: drag the windows by their title bars",
   },
   gallery: {
     title: "Projects",
@@ -127,6 +127,15 @@ const en = {
     contact: "Get in touch",
     status: "Open to back-end / full-stack roles",
     headline: "I build the part of the web you don't see.",
+  },
+  aboutIntro: {
+    eyebrow: "whoami",
+    title: "A bit about me.",
+    text: "I'm Jhonne, a software developer focused on back-end work. I started in web development, building interfaces and working with APIs, then went deeper into servers, databases and infrastructure. I'm finishing my degree in Systems Analysis and Development and looking for a junior developer role focused on back-end and systems integration.",
+    location: "Location",
+    education: "Education",
+    status: "Status",
+    more: "Read more about me",
   },
   featured: {
     eyebrow: "Selected work",
@@ -225,7 +234,7 @@ const ptBR: Dictionary = {
       built:
         "Essa evolução me levou a construir desde uma API de lançamentos espaciais com Node.js, MongoDB e Docker até um jogo multiplayer com comunicação em tempo real usando WebSockets. Mais recentemente, venho explorando arquiteturas de microsserviços com TypeScript, mensageria com RabbitMQ e aplicações de IA em Python, incluindo RAG e agentes com ferramentas.",
       goal:
-        "Estou em transição de carreira e concluindo minha graduação em Análise e Desenvolvimento de Sistemas. Busco minha primeira oportunidade na área, onde possa transformar essa experiência prática em contribuições para projetos reais e continuar evoluindo com uma equipe que trabalhe em produtos de back-end ou full-stack.",
+        "Estou em transição de carreira e concluindo minha graduação em Análise e Desenvolvimento de Sistemas. Busco uma oportunidade como desenvolvedor júnior, com foco em back-end e integração de sistemas, onde possa transformar essa experiência prática em contribuições para projetos reais e continuar evoluindo com uma equipe.",
     },
     stack: {
       heading: "cat stack.json",
@@ -234,13 +243,14 @@ const ptBR: Dictionary = {
       delivery: "Testes e entrega",
       python: "Python e IA",
     },
-    projects: {
-      heading: "ls projects/",
-      intro: "Alguns projetos para conhecer:",
-      planets: "Planets Express — API feita com Express e dados de voos espaciais",
-      pong: "Multiplayer Pong — jogo em tempo real com Socket.io",
-      rag: "RAG App — Retrieval Augmented Generation em Python",
-      view: "Abrir galeria de projetos",
+    experience: {
+      heading: "cat experience.txt",
+      role: "Desenvolvedor Web Freelancer",
+      company: "Tupi Limpeza e Pinturas",
+      kind: "Projeto remunerado",
+      year: "2026",
+      text: "Propus e desenvolvi o site institucional da empresa com Next.js, TypeScript e Tailwind CSS: páginas de serviços, galeria de trabalhos, integração com WhatsApp e SEO técnico (Metadata API, sitemap XML, Open Graph e Schema.org).",
+      site: "Visitar tupilimpeza.com.br",
     },
     education: {
       heading: "cat education.txt",
@@ -271,7 +281,6 @@ const ptBR: Dictionary = {
     cvAction: "Baixar currículo",
     location: "Diadema, São Paulo, Brasil",
     newTab: "abre em nova aba",
-    dragHint: "Dica: arraste as janelas pela barra de título",
   },
   gallery: {
     title: "Projetos",
@@ -338,6 +347,15 @@ const ptBR: Dictionary = {
     contact: "Entrar em contato",
     status: "Aberto a vagas de back-end / full-stack",
     headline: "Construo a parte da web que você não vê.",
+  },
+  aboutIntro: {
+    eyebrow: "whoami",
+    title: "Um pouco sobre mim.",
+    text: "Sou Jhonne, desenvolvedor de software com foco em back-end. Comecei pelo desenvolvimento web, criando interfaces e consumindo APIs, e fui me aprofundando em servidores, bancos de dados e infraestrutura. Estou concluindo minha graduação em Análise e Desenvolvimento de Sistemas e busco uma oportunidade como desenvolvedor júnior, com foco em back-end e integração de sistemas.",
+    location: "Local",
+    education: "Formação",
+    status: "Status",
+    more: "Saiba mais sobre mim",
   },
   featured: {
     eyebrow: "Projetos em destaque",

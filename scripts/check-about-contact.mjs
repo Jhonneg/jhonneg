@@ -32,7 +32,7 @@ try {
         await page.locator("h1").innerText(),
         locale === "en" ? "About me" : "Sobre mim",
       );
-      for (const command of ["whoami", "cat stack.json", "ls projects/", "cat education.txt"]) {
+      for (const command of ["whoami", "cat stack.json", "cat experience.txt", "cat education.txt"]) {
         assert.equal(
           await page.getByRole("heading", { name: command }).count(),
           1,

@@ -64,12 +64,6 @@ export default function Page() {
 
       <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
         <span className="tag">contact.os</span>
-        <p className="drag-hint items-center gap-2 font-pixel text-pixel text-cream/60">
-          <span aria-hidden="true" className="text-amber">
-            ✥
-          </span>
-          {copy.dragHint}
-        </p>
       </div>
 
       {/* Amber desktop: windows are scattered on wide screens, stacked below. */}

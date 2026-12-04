@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { stack } from "@/constants/stack";
 import { PageHeader, Window } from "@/components/retro";
 import { dictionaries } from "@/lib/i18n/dictionaries";
@@ -19,13 +18,7 @@ function Command({ id, children }: { id: string; children: string }) {
 }
 
 export default function Page() {
-  const { about } = dictionaries[getLocale()];
-  const projectLinks = [
-    ["/projects/js", about.projects.planets],
-    ["/projects/js", about.projects.pong],
-    ["/projects/python", about.projects.rag],
-  ] as const;
-
+  const { about, contact } = dictionaries[getLocale()];
   return (
     <article className="shell pb-16 text-left" aria-labelledby="about-title">
       <PageHeader id="about-title" label="whoami" title={about.title}>
@@ -33,21 +26,57 @@ export default function Page() {
       </PageHeader>
 
       <div className="grid gap-6 lg:grid-cols-12">
-        <Window
-          as="section"
-          labelledBy="whoami-command"
-          title="jhonne@portfolio:~"
-          meta="bash"
-          className="lg:col-span-7"
-          bodyClassName="p-5 sm:p-8"
-        >
-          <Command id="whoami-command">{about.whoami.heading}</Command>
-          <div className="mt-4 max-w-reading space-y-4 text-base leading-8 text-cream">
-            <p>{about.whoami.story}</p>
-            <p>{about.whoami.built}</p>
-            <p>{about.whoami.goal}</p>
-          </div>
-        </Window>
+        <div className="grid content-start gap-6 lg:col-span-7">
+          <Window
+            as="section"
+            labelledBy="whoami-command"
+            title="jhonne@portfolio:~"
+            meta="bash"
+            bodyClassName="p-5 sm:p-8"
+          >
+            <Command id="whoami-command">{about.whoami.heading}</Command>
+            <div className="mt-4 max-w-reading space-y-4 text-base leading-8 text-cream">
+              <p>{about.whoami.story}</p>
+              <p>{about.whoami.built}</p>
+              <p>{about.whoami.goal}</p>
+            </div>
+          </Window>
+
+          <Window
+            as="section"
+            labelledBy="experience-command"
+            title="experience.txt"
+            meta="cat"
+            bodyClassName="p-5 sm:p-8"
+          >
+            <Command id="experience-command">
+              {about.experience.heading}
+            </Command>
+            <div className="mt-4 border-l-2 border-amber pl-4">
+              <h3 className="flex flex-wrap items-baseline justify-between gap-x-4 text-lg font-semibold text-cream">
+                <span>{about.experience.role}</span>
+                <span className="font-mono text-sm font-normal text-cream/70">
+                  {about.experience.year}
+                </span>
+              </h3>
+              <p className="mt-1 font-mono text-sm text-amber">
+                {about.experience.company} · {about.experience.kind}
+              </p>
+              <p className="mt-3 max-w-reading text-base leading-8 text-cream">
+                {about.experience.text}
+              </p>
+              <a
+                href="https://tupilimpeza.com.br/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-amber mt-2 inline-block"
+              >
+                {about.experience.site} ↗
+                <span className="sr-only"> ({contact.newTab})</span>
+              </a>
+            </div>
+          </Window>
+        </div>
 
         <div className="grid content-start gap-6 lg:col-span-5">
           <Window
@@ -86,41 +115,9 @@ export default function Page() {
             <p className="mt-4 text-base leading-8 text-cream">
               {about.education.course} · {about.education.school}
             </p>
-            <p className="mt-1 text-sm text-cream/80">
-              {about.education.date}
-            </p>
+            <p className="mt-1 text-sm text-cream/80">{about.education.date}</p>
           </Window>
         </div>
-
-        <Window
-          as="section"
-          labelledBy="projects-command"
-          title="~/projects"
-          meta="ls"
-          className="lg:col-span-12"
-          bodyClassName="p-5 sm:p-8"
-        >
-          <Command id="projects-command">{about.projects.heading}</Command>
-          <p className="mt-4 text-cream">{about.projects.intro}</p>
-          <ul className="mt-3 space-y-2 text-sm leading-7 text-cream sm:text-base">
-            {projectLinks.map(([href, label]) => (
-              <li key={label}>
-                <span aria-hidden="true" className="text-cream/50">
-                  ▸{" "}
-                </span>
-                <Link href={href} className="link-amber">
-                  {label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <Link
-            href="/projects/js"
-            className="mega-link mt-8 text-cream"
-          >
-            {about.projects.view} →
-          </Link>
-        </Window>
       </div>
     </article>
   );
