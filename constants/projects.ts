@@ -14,13 +14,14 @@ export type ProjectCardPythonProps = ProjectCardProps;
 
 export const projectsData: ProjectCardProps[] = [
   {
-    name: "Lain Chatbot",
-    sourceLink: "https://github.com/Jhonneg/lainChatbot",
-    techStack: ["Nuxt", "ChatGPT", "Tailwind"],
-    description: "Chatbot built with Nuxt and the ChatGPT Assistants AI",
-    anchorLink: "https://lainchat.netlify.app/",
+    name: "ECHO",
+    sourceLink: "https://github.com/Jhonneg/echoJs",
+    techStack: ["TypeScript", "React", "Three.js", "GLSL", "Web Audio API"],
+    description:
+      "In-browser music visualizer that turns songs into audio-reactive 3D landscapes",
+    anchorLink: "https://echoespart3.netlify.app/",
     mediaUrl:
-      "https://github.com/user-attachments/assets/4070c779-203d-47cf-b530-b457740c0661",
+      "https://github.com/user-attachments/assets/03625f8e-48e8-4406-8363-0666c1adacd8",
   },
   {
     name: "Multiplayer Pong",

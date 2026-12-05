@@ -203,13 +203,13 @@ try {
   );
   console.log("PASS source-only cards use their verified source once; demo-less Streamlit link stays out");
   await page.goto(origin + "/projects/js");
-  const lain = page.locator(".project-card").filter({
-    has: page.getByRole("heading", { name: "Lain Chatbot", exact: true }),
+  const lina = page.locator(".project-card").filter({
+    has: page.getByRole("heading", { name: "Lina", exact: true }),
   });
   const popupPromise = page.waitForEvent("popup");
-  await lain.locator(".project-media").click();
+  await lina.locator(".project-media").click();
   const popup = await popupPromise;
-  await popup.waitForURL("https://lainchat.netlify.app/**");
+  await popup.waitForURL("https://ai-lina.netlify.app/**");
   await popup.close();
   console.log(
     "PASS demo card opens the correct external destination in a new tab",

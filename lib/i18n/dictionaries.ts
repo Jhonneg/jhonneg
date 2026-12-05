@@ -215,7 +215,7 @@ const en = {
       "Python ReAct agent that uses OpenAI models and tools to reason through queries.",
     "Multiplayer Pong":
       "Multiplayer game built with Node.js, Express and Socket.io for real-time communication.",
-    "Lain Chatbot": "Chatbot built with Nuxt and the ChatGPT Assistants API.",
+    ECHO: "In-browser music visualizer that turns songs into audio-reactive 3D landscapes, built with React, Three.js, GLSL shaders and the Web Audio API.",
     "RAG App":
       "Retrieval-Augmented Generation app built with Python, OpenAI and LangChain.",
   },
@@ -436,8 +436,7 @@ const ptBR: Dictionary = {
       "Agente ReAct em Python desenvolvido do zero que usa modelos da OpenAI e ferramentas para resolver consultas.",
     "Multiplayer Pong":
       "Jogo multiplayer desenvolvido com Node.js, Express e Socket.io para comunicação em tempo real.",
-    "Lain Chatbot":
-      "Chatbot desenvolvido com Nuxt e a API Assistants do ChatGPT.",
+    ECHO: "Visualizador musical que roda no navegador e transforma músicas em paisagens 3D que reagem ao áudio, com React, Three.js, shaders GLSL e Web Audio API.",
     "RAG App":
       "Aplicação de geração aumentada por recuperação (RAG), desenvolvida com Python, OpenAI e LangChain.",
   },

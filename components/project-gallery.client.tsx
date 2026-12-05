@@ -29,7 +29,7 @@ export default function ProjectGallery({
       ? [
           "Planets Express",
           "Multiplayer Pong",
-          "Lain Chatbot",
+          "ECHO",
           "Lina",
           "Discord weather bot",
           "Face Recognition App",
