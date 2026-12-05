@@ -96,7 +96,7 @@ try {
     .getByRole("link", { name: "Python", exact: true })
     .click();
   await page.waitForURL("**/projects/python");
-  assert.equal(await page.locator(".project-card").count(), 3);
+  assert.equal(await page.locator(".project-card").count(), 4);
   await page.reload();
   assert.equal(await page.locator("html").getAttribute("lang"), "en");
   assert.equal(await page.locator("h1").innerText(), "Projects");

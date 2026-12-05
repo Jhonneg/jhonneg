@@ -75,6 +75,17 @@ export const projectsData: ProjectCardProps[] = [
 
 export const projectsDataPython: ProjectCardPythonProps[] = [
   {
+    name: "Job Agent",
+    sourceLink: "https://github.com/Jhonneg/jobagent-py",
+    linkKind: "source",
+    techStack: ["Python", "FastAPI", "LangChain", "PostgreSQL", "pgvector", "React"],
+    description:
+      "Personal job-search assistant that collects postings, scores them with an LLM and drafts tailored applications",
+    anchorLink: "https://github.com/Jhonneg/jobagent-py",
+    mediaUrl:
+      "https://github.com/user-attachments/assets/e4b049cb-3614-41d6-ad47-654779e24bac",
+  },
+  {
     name: "Commandline Quiz game",
     sourceLink: "https://github.com/Jhonneg/python_trivia",
     linkKind: "source",

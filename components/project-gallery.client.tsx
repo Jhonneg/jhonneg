@@ -34,7 +34,7 @@ export default function ProjectGallery({
           "Discord weather bot",
           "Face Recognition App",
         ]
-      : ["RAG App", "ReAct Agent", "Commandline Quiz game"];
+      : ["Job Agent", "RAG App", "ReAct Agent", "Commandline Quiz game"];
   const projects = [
     ...(category === "js" ? projectsData : projectsDataPython),
   ].sort((a, b) => priority.indexOf(a.name) - priority.indexOf(b.name));
