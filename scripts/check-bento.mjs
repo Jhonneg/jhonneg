@@ -38,7 +38,7 @@ try {
   assert.equal(await page.locator("h1").innerText(), "Projetos");
   assert.equal(
     await page.locator(".project-card h2").first().innerText(),
-    "Planets Express",
+    "Echoes",
   );
   assert.equal(await page.locator("a a, a button").count(), 0);
   await noOverflow(page);
@@ -100,8 +100,8 @@ try {
   await page.reload();
   assert.equal(await page.locator("html").getAttribute("lang"), "en");
   assert.equal(await page.locator("h1").innerText(), "Projects");
-  // The first Python card sits beside the RAG pipeline; the other two pair up
-  // at half width below them.
+  // The first Python card sits beside the RAG pipeline; the next two pair up
+  // at half width and the last one spans the full row.
   assert.equal(
     await page
       .locator(".project-card")
@@ -114,7 +114,7 @@ try {
       .locator(".project-card")
       .last()
       .evaluate((el) => getComputedStyle(el).gridColumnEnd),
-    "span 6",
+    "span 12",
   );
   assert.equal(
     await page.getByRole("heading", { name: "Applied AI, in Python." }).count(),

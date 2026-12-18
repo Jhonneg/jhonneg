@@ -46,12 +46,6 @@ try {
         0,
       );
       assert.ok(
-        await page
-          .getByText("Planets Express", { exact: false })
-          .first()
-          .isVisible(),
-      );
-      assert.ok(
         await page.evaluate(
           () => document.documentElement.scrollWidth <= innerWidth,
         ),

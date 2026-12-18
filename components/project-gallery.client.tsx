@@ -27,9 +27,9 @@ export default function ProjectGallery({
   const priority =
     category === "js"
       ? [
+          "Echoes",
           "Planets Express",
           "Multiplayer Pong",
-          "ECHO",
           "Lina",
           "Discord weather bot",
           "Face Recognition App",

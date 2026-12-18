@@ -10,9 +10,9 @@ import DitherField, { type Blob } from "./dither-field.client";
 import Clock from "./clock.client";
 
 const featuredProjects: FeaturedProjectName[] = [
+  "Echoes",
   "Lina",
   "Multiplayer Pong",
-  "Face Recognition App",
 ];
 const allProjects = [...projectsData, ...projectsDataPython];
 

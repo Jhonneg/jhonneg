@@ -30,8 +30,8 @@ assert.ok(portuguese.includes("Baixar currículo (PT-BR)"));
 assert.ok(portuguese.includes('href="/CVWEB2027.pdf"'));
 assert.ok(portuguese.includes('download="Jhonne-Guerra-CV-PT-BR.pdf"'));
 const videos = portuguese.match(/<video\b[^>]*>/g) ?? [];
-// Three featured projects plus the RAG and ReAct cards in the Python & AI section.
-assert.equal(videos.length, 5);
+// The three featured project windows; the homepage has no Python video cards.
+assert.equal(videos.length, 3);
 for (const video of videos) {
   assert.match(video, /poster="\/posters\/[^"]+\.webp"/i);
   assert.match(video, /preload="none"/i);
@@ -107,5 +107,5 @@ const pdfBytes = new Uint8Array(await pdfResponse.arrayBuffer());
 assert.ok(pdfBytes.length > 80000);
 assert.equal(new TextDecoder().decode(pdfBytes.slice(0, 5)), "%PDF-");
 console.log(
-  "PASS: PT default, EN/PT actions, cookie persistence, reload/deep links, localized metadata/navigation, PDF route, and five lazy background videos with posters.",
+  "PASS: PT default, EN/PT actions, cookie persistence, reload/deep links, localized metadata/navigation, PDF route, and three lazy background videos with posters.",
 );

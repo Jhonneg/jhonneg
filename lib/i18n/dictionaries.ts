@@ -215,7 +215,7 @@ const en = {
       "Python ReAct agent that uses OpenAI models and tools to reason through queries.",
     "Multiplayer Pong":
       "Multiplayer game built with Node.js, Express and Socket.io for real-time communication.",
-    ECHO: "In-browser music visualizer that turns songs into audio-reactive 3D landscapes, built with React, Three.js, GLSL shaders and the Web Audio API.",
+    Echoes: "In-browser music visualizer that turns songs into audio-reactive 3D landscapes, built with React, Three.js, GLSL shaders and the Web Audio API.",
     "Job Agent":
       "Personal job-search assistant: collects postings from public sources, extracts requirements with an LLM, filters and scores them with rules, and drafts CVs and cover notes from real facts only. Python, FastAPI, LangChain, PostgreSQL + pgvector and a React dashboard.",
     "RAG App":
@@ -438,7 +438,7 @@ const ptBR: Dictionary = {
       "Agente ReAct em Python desenvolvido do zero que usa modelos da OpenAI e ferramentas para resolver consultas.",
     "Multiplayer Pong":
       "Jogo multiplayer desenvolvido com Node.js, Express e Socket.io para comunicação em tempo real.",
-    ECHO: "Visualizador musical que roda no navegador e transforma músicas em paisagens 3D que reagem ao áudio, com React, Three.js, shaders GLSL e Web Audio API.",
+    Echoes: "Visualizador musical que roda no navegador e transforma músicas em paisagens 3D que reagem ao áudio, com React, Three.js, shaders GLSL e Web Audio API.",
     "Job Agent":
       "Assistente pessoal de busca de vagas: coleta vagas de fontes públicas, extrai os requisitos com um LLM, filtra e pontua com regras e prepara rascunhos de CV e carta a partir de dados reais. Python, FastAPI, LangChain, PostgreSQL + pgvector e painel em React.",
     "RAG App":

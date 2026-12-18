@@ -14,14 +14,13 @@ export type ProjectCardPythonProps = ProjectCardProps;
 
 export const projectsData: ProjectCardProps[] = [
   {
-    name: "ECHO",
+    name: "Echoes",
     sourceLink: "https://github.com/Jhonneg/echoJs",
     techStack: ["TypeScript", "React", "Three.js", "GLSL", "Web Audio API"],
     description:
       "In-browser music visualizer that turns songs into audio-reactive 3D landscapes",
     anchorLink: "https://echoespart3.netlify.app/",
-    mediaUrl:
-      "https://github.com/user-attachments/assets/03625f8e-48e8-4406-8363-0666c1adacd8",
+    mediaUrl: "/videos/echoes.mp4",
   },
   {
     name: "Multiplayer Pong",
@@ -117,6 +116,6 @@ export const projectsDataPython: ProjectCardPythonProps[] = [
 
     anchorLink: "https://github.com/Jhonneg/py-rag",
     mediaUrl:
-      " https://github.com/user-attachments/assets/854c6cb5-f96e-4f12-a4bb-49464491a077",
+      "https://github.com/user-attachments/assets/854c6cb5-f96e-4f12-a4bb-49464491a077",
   },
 ];
